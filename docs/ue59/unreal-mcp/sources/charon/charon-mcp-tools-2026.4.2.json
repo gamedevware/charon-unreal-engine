@@ -1,0 +1,1929 @@
+{
+  "serverInfo": {
+    "name": "Charon",
+    "version": "2026.4.2.0"
+  },
+  "protocolVersion": "2025-06-18",
+  "tools": [
+    {
+      "name": "data_apply_patch",
+      "description": "Apply a previously generated patch to game data.\nReturns a JSON report of the changes applied.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the target game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON). Gzip variants (.gz suffix) are also supported.",
+            "type": "string"
+          },
+          "patchJson": {
+            "description": "JSON string containing the patch to apply.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase",
+          "patchJson"
+        ]
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_apply_patch_from_file",
+      "description": "Apply a patch from a local file to game data.\nThe input format is inferred from the file extension.\nReturns a JSON report of the changes applied.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the target game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON). Gzip variants (.gz suffix) are also supported.",
+            "type": "string"
+          },
+          "inputFile": {
+            "description": "Path to the patch file to apply. The format is inferred from the file extension.\nSupported extensions: .json, .gdjs; .msgpack, .gdmp; .bson, .gdbs.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Input format override. If omitted, the format is inferred from the file extension of 'inputFile'.\nSupported values: 'json', 'msgpack', 'bson'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase",
+          "inputFile"
+        ]
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_backup",
+      "description": "Create a full backup snapshot of game data.\nReturns the complete backup as JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_backup_to_file",
+      "description": "Create a full backup snapshot of game data and save it to a local file.\nThe output format is inferred from the file extension.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "outputFile": {
+            "description": "Path to the output backup file. The format is inferred from the file extension.\nSupported extensions: .json, .gdjs; .msgpack, .gdmp; .bson, .gdbs.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Output format override. If omitted, the format is inferred from the file extension of 'outputFile'.\nSupported values: 'json', 'msgpack', 'bson'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase",
+          "outputFile"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_create",
+      "description": "Create a new document of the specified schema in game data.\nReturns the created document as JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "schema": {
+            "description": "The schema name for the document to be created.",
+            "type": "string"
+          },
+          "documentJson": {
+            "description": "JSON string containing the document data to create.",
+            "type": "string"
+          },
+          "validationOptions": {
+            "description": "Validation options to apply when creating the document.",
+            "type": "string",
+            "default": "DefaultForCreate"
+          }
+        },
+        "required": [
+          "dataBase",
+          "schema",
+          "documentJson"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_create_patch",
+      "description": "Generate a diff patch representing the changes between two game data sources.\nReturns the patch as JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase1": {
+            "description": "Path to the original (base) game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON). Gzip variants (.gz suffix) are also supported.",
+            "type": "string"
+          },
+          "dataBase2": {
+            "description": "Path to the modified game data file or remote database URL to compare against the original.\nMust be in the same format as 'dataBase1'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase1",
+          "dataBase2"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_create_patch_to_file",
+      "description": "Generate a diff patch between two game data sources and save it to a local file.\nThe output format is inferred from the file extension.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase1": {
+            "description": "Path to the original (base) game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON). Gzip variants (.gz suffix) are also supported.",
+            "type": "string"
+          },
+          "dataBase2": {
+            "description": "Path to the modified game data file or remote database URL to compare against the original.\nMust be in the same format as 'dataBase1'.",
+            "type": "string"
+          },
+          "outputFile": {
+            "description": "Path to the output patch file. The format is inferred from the file extension.\nSupported extensions: .json, .gdjs; .msgpack, .gdmp; .bson, .gdbs.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Output format override. If omitted, the format is inferred from the file extension of 'outputFile'.\nSupported values: 'json', 'msgpack', 'bson'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase1",
+          "dataBase2",
+          "outputFile"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_delete",
+      "description": "Delete a document from game data by schema name and document ID.\nReturns the deleted document as JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "schema": {
+            "description": "The schema name of the document to be deleted.",
+            "type": "string"
+          },
+          "id": {
+            "description": "The unique identifier (Id) of the document to delete.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase",
+          "schema",
+          "id"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_examine",
+      "description": "Examine a game data file and return statistics: document counts per schema, metadata hash, and revision hash.\nUse this to verify the file is valid game data and to get a quick content overview before deciding what to query.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_export",
+      "description": "Export documents from game data, with optional filtering by schema, property, and language.\nReturns JSON with the exported data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "schemas": {
+            "description": "Schema names to export. If omitted, all schemas are exported.\nSupports wildcards (e.g., '*Item*') and exclusion with '!' prefix (e.g., '!DeprecatedSchema').",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "properties": {
+            "description": "Property names to include in the export.\nSupports wildcards and '!' exclusion prefix.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "languages": {
+            "description": "BCP 47 language tags with subtag to include in the export.\nSupports wildcards and '!' exclusion prefix.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "mode": {
+            "description": "Export mode. Use 'Normal' for standard export behavior.",
+            "type": "string",
+            "enum": [
+              "Normal",
+              "Publication",
+              "Localization",
+              "Extraction"
+            ],
+            "default": "Normal"
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_export_to_file",
+      "description": "Export documents from game data to a local file.\nThe output format is inferred from the file extension, supporting binary formats like .xlsx and .msgpack that cannot be returned inline.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "outputFile": {
+            "description": "Path to the output file. The format is inferred from the file extension.\nSupported extensions: .json, .gdjs; .msgpack, .gdmp; .bson, .gdbs; .xlsx; .xliff, .xlf.",
+            "type": "string"
+          },
+          "schemas": {
+            "description": "Schema names to export. If omitted, all schemas are exported.\nSupports wildcards (e.g., '*Item*') and exclusion with '!' prefix (e.g., '!DeprecatedSchema').",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "properties": {
+            "description": "Property names to include in the export.\nSupports wildcards and '!' exclusion prefix.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "languages": {
+            "description": "BCP 47 language tags with subtag to include in the export.\nSupports wildcards and '!' exclusion prefix.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "mode": {
+            "description": "Export mode. Use 'Normal' for standard export behavior.",
+            "type": "string",
+            "enum": [
+              "Normal",
+              "Publication",
+              "Localization",
+              "Extraction"
+            ],
+            "default": "Normal"
+          },
+          "format": {
+            "description": "Output format override. If omitted, the format is inferred from the file extension of 'outputFile'.\nSupported values: 'json', 'msgpack', 'bson', 'xlsx', 'xliff'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase",
+          "outputFile"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_find_by_id",
+      "description": "Retrieve a single document from game data by schema name and document ID.\nReturns the document as JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "schema": {
+            "description": "The schema name of the document to retrieve.",
+            "type": "string"
+          },
+          "id": {
+            "description": "The unique identifier (Id) of the document to find.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase",
+          "schema",
+          "id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_find_files",
+      "description": "Scan a folder for game data files and return a list of discovered paths with their collection statistics.\nOnly files with known formatter extensions are considered. Each candidate is probed (first 4 KB) for the\n'Collections' marker before attempting a full load, so the scan is fast even on large directory trees.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "description": "Path to the folder to scan.",
+            "type": "string"
+          },
+          "recursive": {
+            "description": "When true (default), scans all sub-folders recursively.",
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "folder"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_get_metadata",
+      "description": "Retrieve the schema metadata of a game data file: schema names, property names, data types, and descriptions.\nWARNING: Unfiltered output can be very large for projects with many schemas.\nUse data_examine first to discover all schema names in a compact form, then call this tool\nwith the 'schemas' parameter to retrieve metadata for only the schemas you need.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "schemas": {
+            "description": "Schema names to include in the metadata output. If omitted, all schemas are returned.\nSupports wildcards (e.g., '*Item*') and exclusion with '!' prefix (e.g., '!DeprecatedSchema').\nRecommended: use data_examine first to discover schema names, then request only the ones you need.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_get_project_settings",
+      "description": "Retrieve the project settings document (languages, primary language, and other project-level configuration) from game data.\nReturns the document as JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_get_schema_as_json_schema",
+      "description": "Describe a named schema from game data as a JSON Schema object.\nCall data_get_metadata first to discover available schema names.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "schema": {
+            "description": "The schema name to describe as a JSON Schema object.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase",
+          "schema"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_import",
+      "description": "Import documents from JSON into game data with configurable merge behavior.\nReturns a JSON report of changes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "documentJson": {
+            "description": "JSON string containing the documents to import.",
+            "type": "string"
+          },
+          "schemas": {
+            "description": "Schema names to import. If omitted, all schemas in the input are imported.\nSupports wildcards and '!' exclusion prefix.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "mode": {
+            "description": "Import mode. Options: 'createAndUpdate' (default), 'create', 'update', 'safeUpdate', 'replace', 'delete'.",
+            "type": "string",
+            "enum": [
+              "CreateAndUpdate",
+              "Create",
+              "Update",
+              "SafeUpdate",
+              "Replace",
+              "Delete"
+            ],
+            "default": "CreateAndUpdate"
+          },
+          "validationOptions": {
+            "description": "Validation options to apply when importing.\nControls checks for required fields, uniqueness, references, and constraints.",
+            "type": "string",
+            "default": "DefaultForBulkChange"
+          },
+          "dryRun": {
+            "description": "If true, simulates the import without making actual changes to the game data.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "dataBase",
+          "documentJson"
+        ]
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_import_from_file",
+      "description": "Import documents from a local file into game data.\nThe input format is inferred from the file extension, supporting binary formats like .xlsx and .msgpack that cannot be passed inline.\nReturns a JSON report of changes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "inputFile": {
+            "description": "Path to the input file to import. The format is inferred from the file extension.\nSupported extensions: .json, .gdjs; .msgpack, .gdmp; .bson, .gdbs; .xlsx; .xliff, .xlf.",
+            "type": "string"
+          },
+          "schemas": {
+            "description": "Schema names to import. If omitted, all schemas in the input are imported.\nSupports wildcards and '!' exclusion prefix.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "mode": {
+            "description": "Import mode. Options: 'createAndUpdate' (default), 'create', 'update', 'safeUpdate', 'replace', 'delete'.",
+            "type": "string",
+            "enum": [
+              "CreateAndUpdate",
+              "Create",
+              "Update",
+              "SafeUpdate",
+              "Replace",
+              "Delete"
+            ],
+            "default": "CreateAndUpdate"
+          },
+          "validationOptions": {
+            "description": "Validation options to apply when importing.\nControls checks for required fields, uniqueness, references, and constraints.",
+            "type": "string",
+            "default": "DefaultForBulkChange"
+          },
+          "dryRun": {
+            "description": "If true, simulates the import without making actual changes to the game data.",
+            "type": "boolean",
+            "default": false
+          },
+          "format": {
+            "description": "Input format override. If omitted, the format is inferred from the file extension of 'inputFile'.\nSupported values: 'json', 'msgpack', 'bson', 'xlsx', 'xliff'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase",
+          "inputFile"
+        ]
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_list",
+      "description": "List documents from a schema with optional filtering, sorting, field projection, and pagination.\nReturns a JSON array of matching documents.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "schema": {
+            "description": "Name of the schema defining the documents to list.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter expressions in triplets: [property, operator, value, ...].\nOperators: '==', '!=', '<', '<=', '>', '>=', 'contains', 'in'.\nExample: ['Level', '>=', '10', 'Name', '==', 'John'].\nWide Search Example: ['*', 'contains', 'John'].\nFor deeper paths use JSON Pointer format. Example: ['/Item/Level', '>=', '10'].",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "sorters": {
+            "description": "Sorting rules in pairs: [property, direction, ...].\nDirection: 'asc' or 'desc'. Example: ['Score', 'desc', 'Name', 'asc'].\nFor deeper paths use JSON Pointer format. Example: ['/Item/Name', 'asc'].",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "select": {
+            "description": "Fields to include in the output. Example: ['Id', 'Name', 'Level']. For deeper paths use JSON Pointer format. Example: ['/Item/Name', '/Item/Price'].",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "path": {
+            "description": "Path to embedded documents to search. Use '*' to include both root and embedded documents.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "skip": {
+            "description": "Number of documents to skip for pagination.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "take": {
+            "description": "Maximum number of documents to return.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase",
+          "schema"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_restore",
+      "description": "Restore game data from a full backup, replacing all existing content in the target data source.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "backupJson": {
+            "description": "JSON string containing the full backup data to restore.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase",
+          "backupJson"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_restore_from_file",
+      "description": "Restore game data from a backup file, replacing all existing content in the target data source.\nThe input format is inferred from the file extension.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "inputFile": {
+            "description": "Path to the backup file to restore from. The format is inferred from the file extension.\nSupported extensions: .json, .gdjs; .msgpack, .gdmp; .bson, .gdbs.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Input format override. If omitted, the format is inferred from the file extension of 'inputFile'.\nSupported values: 'json', 'msgpack', 'bson'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase",
+          "inputFile"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_search",
+      "description": "Search for documents across all schemas using a text query with wildcard matching.\nReturns a combined JSON list of matching documents from all schemas with pagination support.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Text to search for across all document fields. Matches using 'contains' (LIKE) operator against every field.\nExample: 'Dragon' will match any document with 'Dragon' in any field value.",
+            "type": "string"
+          },
+          "caseSensitive": {
+            "description": "Whether the search should be case-sensitive. Default is false (case-insensitive).",
+            "type": "boolean",
+            "default": false
+          },
+          "skip": {
+            "description": "Number of documents to skip for pagination.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "take": {
+            "description": "Maximum number of documents to return.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase",
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_update",
+      "description": "Update an existing document in game data.\nThe document must contain an 'Id' field, or provide the 'id' parameter.\nReturns the updated document as JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "schema": {
+            "description": "The schema name or identifier of the document to be updated.",
+            "type": "string"
+          },
+          "documentJson": {
+            "description": "JSON string containing the document data to update.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Optional document identifier. If provided, overrides the Id field in the document JSON.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "validationOptions": {
+            "description": "Validation options to apply when updating the document.",
+            "type": "string",
+            "default": "DefaultForCreate"
+          }
+        },
+        "required": [
+          "dataBase",
+          "schema",
+          "documentJson"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "data_validate",
+      "description": "Validate game data for structural and logical consistency.\nReturns a JSON report of any issues found.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "validationOptions": {
+            "description": "Validation options controlling which checks to perform.\nIncludes checks for required fields, format, uniqueness, references, and constraints.",
+            "type": "string",
+            "default": "AllIntegrityChecks"
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "generate_csharp_code",
+      "description": "Generate C# source code from game data schemas into the specified output directory.\nReturns a JSON array of paths to the generated files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON). Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "outputDirectory": {
+            "description": "Path to the output directory. Existing files will be overwritten.",
+            "type": "string",
+            "default": "./"
+          },
+          "languageVersion": {
+            "description": "Target C# language version. Default is 'CSharp73' (C# 7.3).",
+            "type": "string",
+            "enum": [
+              "CSharp40",
+              "CSharp73",
+              "TypeScript",
+              "UeCpp",
+              "Haxe",
+              "Lua"
+            ],
+            "default": "CSharp73"
+          },
+          "documentClassName": {
+            "description": "Name of the document base class.",
+            "type": "string",
+            "default": "Document"
+          },
+          "gameDataClassName": {
+            "description": "Name of the game data class.",
+            "type": "string",
+            "default": "GameData"
+          },
+          "namespace": {
+            "description": "Base namespace for generated classes.",
+            "type": "string",
+            "default": "GameParameters"
+          },
+          "defineConstants": {
+            "description": "Preprocessor constants to define. Use semicolons to separate multiple values.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "indentation": {
+            "description": "Code indentation style.",
+            "type": "string",
+            "enum": [
+              "Tabs",
+              "TwoSpaces",
+              "FourSpaces"
+            ],
+            "default": "Tabs"
+          },
+          "lineEndings": {
+            "description": "Line ending style.",
+            "type": "string",
+            "enum": [
+              "Windows",
+              "Unix"
+            ],
+            "default": "Windows"
+          },
+          "splitFiles": {
+            "description": "Whether to split generated code into multiple files.",
+            "type": "boolean",
+            "default": false
+          },
+          "optimizations": {
+            "description": "Optional code generation optimizations.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "EagerReferenceResolution",
+                "RawReferences",
+                "RawLocalizedTexts",
+                "RawCompositeTypes",
+                "DisableStringPooling",
+                "DisableJsonSerialization",
+                "DisableMessagePackSerialization",
+                "DisablePatching",
+                "DisableFormulaCompilation",
+                "DisableDocumentIdEnums"
+              ]
+            },
+            "default": null
+          },
+          "clearOutputDirectory": {
+            "description": "If true, deletes old auto-generated files (identified by the '<auto-generated>' tag)\nin the output directory that were not regenerated.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "generate_haxe_code",
+      "description": "Generate Haxe source code from game data schemas into the specified output directory.\nReturns a JSON array of paths to the generated files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON). Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "outputDirectory": {
+            "description": "Path to the output directory. Existing files will be overwritten.",
+            "type": "string",
+            "default": "./"
+          },
+          "documentClassName": {
+            "description": "Name of the document base class.",
+            "type": "string",
+            "default": "Document"
+          },
+          "gameDataClassName": {
+            "description": "Name of the game data class.",
+            "type": "string",
+            "default": "GameData"
+          },
+          "packageName": {
+            "description": "Base package name for generated classes. Leave empty for the default package.",
+            "type": "string",
+            "default": ""
+          },
+          "defineConstants": {
+            "description": "Preprocessor constants to define. Use semicolons to separate multiple values.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "indentation": {
+            "description": "Code indentation style.",
+            "type": "string",
+            "enum": [
+              "Tabs",
+              "TwoSpaces",
+              "FourSpaces"
+            ],
+            "default": "Tabs"
+          },
+          "lineEndings": {
+            "description": "Line ending style.",
+            "type": "string",
+            "enum": [
+              "Windows",
+              "Unix"
+            ],
+            "default": "Windows"
+          },
+          "splitFiles": {
+            "description": "Whether to split generated code into multiple files.",
+            "type": "boolean",
+            "default": false
+          },
+          "optimizations": {
+            "description": "Optional code generation optimizations.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "EagerReferenceResolution",
+                "RawReferences",
+                "RawLocalizedTexts",
+                "RawCompositeTypes",
+                "DisableStringPooling",
+                "DisableJsonSerialization",
+                "DisableMessagePackSerialization",
+                "DisablePatching",
+                "DisableFormulaCompilation",
+                "DisableDocumentIdEnums"
+              ]
+            },
+            "default": null
+          },
+          "clearOutputDirectory": {
+            "description": "If true, deletes old auto-generated files (identified by the '<auto-generated>' tag)\nin the output directory that were not regenerated.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "generate_lua_code",
+      "description": "Generate Lua source code from game data schemas into the specified output directory.\nReturns a JSON array of paths to the generated files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON). Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "outputDirectory": {
+            "description": "Path to the output directory. Existing files will be overwritten.",
+            "type": "string",
+            "default": "./"
+          },
+          "documentClassName": {
+            "description": "Name of the document base class.",
+            "type": "string",
+            "default": "GameDataDocument"
+          },
+          "gameDataClassName": {
+            "description": "Name of the game data class.",
+            "type": "string",
+            "default": "GameData"
+          },
+          "indentation": {
+            "description": "Code indentation style.",
+            "type": "string",
+            "enum": [
+              "Tabs",
+              "TwoSpaces",
+              "FourSpaces"
+            ],
+            "default": "Tabs"
+          },
+          "lineEndings": {
+            "description": "Line ending style.",
+            "type": "string",
+            "enum": [
+              "Windows",
+              "Unix"
+            ],
+            "default": "Windows"
+          },
+          "splitFiles": {
+            "description": "Whether to split generated code into multiple files.",
+            "type": "boolean",
+            "default": true
+          },
+          "optimizations": {
+            "description": "Optional code generation optimizations.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "EagerReferenceResolution",
+                "RawReferences",
+                "RawLocalizedTexts",
+                "RawCompositeTypes",
+                "DisableStringPooling",
+                "DisableJsonSerialization",
+                "DisableMessagePackSerialization",
+                "DisablePatching",
+                "DisableFormulaCompilation",
+                "DisableDocumentIdEnums"
+              ]
+            },
+            "default": null
+          },
+          "clearOutputDirectory": {
+            "description": "If true, deletes old auto-generated files (identified by the '<auto-generated>' tag)\nin the output directory that were not regenerated.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "generate_typescript_code",
+      "description": "Generate TypeScript source code from game data schemas into the specified output directory.\nReturns a JSON array of paths to the generated files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON). Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "outputDirectory": {
+            "description": "Path to the output directory. Existing files will be overwritten.",
+            "type": "string",
+            "default": "./"
+          },
+          "documentClassName": {
+            "description": "Name of the document base class.",
+            "type": "string",
+            "default": "Document"
+          },
+          "gameDataClassName": {
+            "description": "Name of the game data class.",
+            "type": "string",
+            "default": "GameData"
+          },
+          "indentation": {
+            "description": "Code indentation style.",
+            "type": "string",
+            "enum": [
+              "Tabs",
+              "TwoSpaces",
+              "FourSpaces"
+            ],
+            "default": "Tabs"
+          },
+          "lineEndings": {
+            "description": "Line ending style.",
+            "type": "string",
+            "enum": [
+              "Windows",
+              "Unix"
+            ],
+            "default": "Windows"
+          },
+          "splitFiles": {
+            "description": "Whether to split generated code into multiple files.",
+            "type": "boolean",
+            "default": false
+          },
+          "optimizations": {
+            "description": "Optional code generation optimizations.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "EagerReferenceResolution",
+                "RawReferences",
+                "RawLocalizedTexts",
+                "RawCompositeTypes",
+                "DisableStringPooling",
+                "DisableJsonSerialization",
+                "DisableMessagePackSerialization",
+                "DisablePatching",
+                "DisableFormulaCompilation",
+                "DisableDocumentIdEnums"
+              ]
+            },
+            "default": null
+          },
+          "clearOutputDirectory": {
+            "description": "If true, deletes old auto-generated files (identified by the '<auto-generated>' tag)\nin the output directory that were not regenerated.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "generate_uecpp_code",
+      "description": "Generate Unreal Engine C++ source code from game data schemas into the specified output directory.\nReturns a JSON array of paths to the generated files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON). Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "outputDirectory": {
+            "description": "Path to the output directory. Existing files will be overwritten.",
+            "type": "string",
+            "default": "./"
+          },
+          "documentClassName": {
+            "description": "Name of the document base class.",
+            "type": "string",
+            "default": "Document"
+          },
+          "gameDataClassName": {
+            "description": "Name of the game data class.",
+            "type": "string",
+            "default": "GameData"
+          },
+          "namespace": {
+            "description": "Base namespace for generated classes.",
+            "type": "string",
+            "default": "GameParameters"
+          },
+          "defineConstants": {
+            "description": "Preprocessor constants to define. Use semicolons to separate multiple values.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "indentation": {
+            "description": "Code indentation style.",
+            "type": "string",
+            "enum": [
+              "Tabs",
+              "TwoSpaces",
+              "FourSpaces"
+            ],
+            "default": "Tabs"
+          },
+          "lineEndings": {
+            "description": "Line ending style.",
+            "type": "string",
+            "enum": [
+              "Windows",
+              "Unix"
+            ],
+            "default": "Windows"
+          },
+          "splitFiles": {
+            "description": "Whether to split generated code into multiple files.",
+            "type": "boolean",
+            "default": false
+          },
+          "optimizations": {
+            "description": "Optional code generation optimizations.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "EagerReferenceResolution",
+                "RawReferences",
+                "RawLocalizedTexts",
+                "RawCompositeTypes",
+                "DisableStringPooling",
+                "DisableJsonSerialization",
+                "DisableMessagePackSerialization",
+                "DisablePatching",
+                "DisableFormulaCompilation",
+                "DisableDocumentIdEnums"
+              ]
+            },
+            "default": null
+          },
+          "clearOutputDirectory": {
+            "description": "If true, deletes old auto-generated files (identified by the '<auto-generated>' tag)\nin the output directory that were not regenerated.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "i18n_add_language",
+      "description": "Add one or more translation languages to the game data project settings.\nAlready-present languages are silently skipped.\nReturns the updated language list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "languages": {
+            "description": "BCP 47 language tags with subtag to add, e.g. 'de-DE', 'ja-JP', 'ru-RU'.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "dataBase",
+          "languages"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "i18n_export",
+      "description": "Export localizable text fields from game data for external translation.\nReturns the translation data as a text string in XLIFF or JSON format.\nNote: Excel (.xlsx) export is a binary format and not supported here — use the CLI 'DATA I18N EXPORT' command instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "sourceLanguage": {
+            "description": "BCP 47 language tag with subtag of the source (authoring) language, e.g. 'en-US'.",
+            "type": "string"
+          },
+          "targetLanguage": {
+            "description": "BCP 47 language tag with subtag of the target (translation) language, e.g. 'de-DE'.",
+            "type": "string"
+          },
+          "schemas": {
+            "description": "Schema names to export. If omitted, all schemas are exported.\nSupports wildcards (e.g., '*Item*') and exclusion with '!' prefix (e.g., '!DeprecatedSchema').",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "outputFormat": {
+            "description": "Output format for the translation data. Supported: 'xliff' (default, XLIFF 2.x XML), 'json'.",
+            "type": "string",
+            "default": "xliff"
+          }
+        },
+        "required": [
+          "dataBase",
+          "sourceLanguage",
+          "targetLanguage"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "i18n_export_to_file",
+      "description": "Export localizable text fields from game data to a local file.\nThe output format is inferred from the file extension, supporting binary formats like .xlsx that cannot be returned inline.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "outputFile": {
+            "description": "Path to the output file. The format is inferred from the file extension.\nSupported extensions: .xliff, .xlf (XLIFF 2.x XML); .json; .xlsx (Excel).",
+            "type": "string"
+          },
+          "sourceLanguage": {
+            "description": "BCP 47 language tag with subtag of the source (authoring) language, e.g. 'en-US'.",
+            "type": "string"
+          },
+          "targetLanguage": {
+            "description": "BCP 47 language tag with subtag of the target (translation) language, e.g. 'de-DE'.",
+            "type": "string"
+          },
+          "schemas": {
+            "description": "Schema names to export. If omitted, all schemas are exported.\nSupports wildcards (e.g., '*Item*') and exclusion with '!' prefix (e.g., '!DeprecatedSchema').",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "format": {
+            "description": "Output format override. If omitted, the format is inferred from the file extension of 'outputFile'.\nSupported values: 'xliff', 'json', 'xlsx'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase",
+          "outputFile",
+          "sourceLanguage",
+          "targetLanguage"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "i18n_get_languages",
+      "description": "List all configured translation languages.\nThe primary (authoring) language is listed first.\nReturns a JSON object with 'primaryLanguage' and 'languages' fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataBase"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "i18n_import",
+      "description": "Import translated text from an XLIFF or JSON string back into game data.\nReturns a JSON report of changes.\nNote: Excel (.xlsx) import is a binary format and not supported here — use the CLI 'DATA I18N IMPORT' command instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "translationData": {
+            "description": "XLIFF or JSON string containing the translated documents, as previously exported by i18n_export.",
+            "type": "string"
+          },
+          "inputFormat": {
+            "description": "Format of 'translationData'. Supported: 'xliff' (default, XLIFF 2.x XML), 'json'.",
+            "type": "string",
+            "default": "xliff"
+          },
+          "schemas": {
+            "description": "Schema names to import. If omitted, all schemas in the input are imported.\nSupports wildcards and '!' exclusion prefix.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "languages": {
+            "description": "BCP 47 language tags with subtag to import. If omitted, all languages present in the input are imported.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "validationOptions": {
+            "description": "Validation options to apply when importing.",
+            "type": "string",
+            "default": "DefaultForBulkChange"
+          },
+          "dryRun": {
+            "description": "If true, simulates the import without making actual changes to the game data.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "dataBase",
+          "translationData"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "i18n_import_from_file",
+      "description": "Import translated text from a local file back into game data.\nThe input format is inferred from the file extension, supporting binary formats like .xlsx that cannot be passed inline.\nReturns a JSON report of changes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataBase": {
+            "description": "Path to the local game data file or remote database URL.\nAccepted file formats: .json, .gdjs (JSON); .msgpack, .msgpkg, .gdmp (MessagePack); .bson, .gdbs (BSON); Gzip variants (.gz suffix) are also supported.\nRemote example: 'https://charon.live/view/data/RPG_Game/development'.",
+            "type": "string"
+          },
+          "inputFile": {
+            "description": "Path to the input file to import. The format is inferred from the file extension.\nSupported extensions: .xliff, .xlf (XLIFF 2.x XML); .json; .xlsx (Excel).",
+            "type": "string"
+          },
+          "schemas": {
+            "description": "Schema names to import. If omitted, all schemas in the input are imported.\nSupports wildcards and '!' exclusion prefix.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "languages": {
+            "description": "BCP 47 language tags with subtag to import. If omitted, all languages present in the input are imported.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "validationOptions": {
+            "description": "Validation options to apply when importing.",
+            "type": "string",
+            "default": "DefaultForBulkChange"
+          },
+          "dryRun": {
+            "description": "If true, simulates the import without making actual changes to the game data.",
+            "type": "boolean",
+            "default": false
+          },
+          "format": {
+            "description": "Input format override. If omitted, the format is inferred from the file extension of 'inputFile'.\nSupported values: 'xliff', 'json', 'xlsx'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "dataBase",
+          "inputFile"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "enum_validation_options",
+      "uri": "charon://enums/validation-options",
+      "description": "All individual validation options for the validationOptions parameter on\ndata_import, data_validate, data_create, and data_update tools.\nIndividual options may be combined in arrays.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "enum_bulk_change_status",
+      "uri": "charon://enums/bulk-change-status",
+      "description": "All possible per-document outcome statuses in a bulk change result.\nReturned by data_import, data_import_from_file, data_apply_patch, and data_apply_patch_from_file\nfor each document processed. Use this to interpret the 'status' field in result records.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "enum_import_mode",
+      "uri": "charon://enums/import-mode",
+      "description": "All import modes controlling merge behaviour for data_import and data_import_from_file tools.\nChoose the appropriate mode to control how existing documents are affected during import.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "enum_export_mode",
+      "uri": "charon://enums/export-mode",
+      "description": "All export modes controlling which data and references are included for data_export and data_export_to_file tools.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "enum_data_type",
+      "uri": "charon://enums/data-type",
+      "description": "All possible data types for schema properties.\nInteger values appear in schema property documents returned by data_get_metadata under the 'DataType' field.\nUse this resource to decode DataType integer codes when reading raw schema metadata.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "languages",
+      "uri": "charon://languages",
+      "description": "All languages supported by Charon for localization.\nUse the Id (BCP 47 tag with subtag, e.g. 'en-US', 'de-DE') or Name when specifying languages in data_i18n_add_language, data_export, and data_i18n_export tools.\nThe Lcid field contains the Windows locale identifier for the language.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "enum_id_generator_type",
+      "uri": "charon://enums/id-generator-type",
+      "description": "All Id generator types for schemas.\nInteger values appear in schema documents returned by game_data_schema_collection under the 'IdGenerator' field.\nControls how the Id property value is assigned to new documents.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "enum_schema_type",
+      "uri": "charon://enums/schema-type",
+      "description": "All schema lifetime types.\nInteger values appear in schema documents returned by game_data_schema_collection under the 'Type' field.\nControls how documents of a schema are created, stored, and navigated in the UI.",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "database_parameter",
+      "description": "Reference for the 'dataBase' parameter used across all data tools.\nExplains supported file formats, remote URLs, and authentication.",
+      "arguments": []
+    },
+    {
+      "name": "editing_documents_multiple",
+      "description": "Workflow for editing multiple documents at once using export/import.\nCovers bulk editing with safeUpdate mode and validation options.",
+      "arguments": []
+    },
+    {
+      "name": "deleting_documents_multiple",
+      "description": "Workflow for deleting multiple documents at once using import with 'delete' mode.",
+      "arguments": []
+    },
+    {
+      "name": "localization",
+      "description": "Step-by-step workflow for managing translations and localization in game data.\nCovers language setup, export, translation, and import of localized text.",
+      "arguments": []
+    },
+    {
+      "name": "replacing_whole_document_collection",
+      "description": "Workflow for replacing an entire document collection with new data.\nUses the 'replace' import mode which discards all existing documents.",
+      "arguments": []
+    },
+    {
+      "name": "importing_documents",
+      "description": "Workflow for importing documents from any source into game data.\nCovers the required JSON structure and import modes.",
+      "arguments": []
+    },
+    {
+      "name": "getting_started",
+      "description": "Step-by-step guide for discovering and exploring game data.\nUse this prompt when first connecting to a game data source.",
+      "arguments": []
+    },
+    {
+      "name": "code_generation",
+      "description": "Guide for generating source code from game data schemas.\nCovers available languages, output settings, and important caveats.",
+      "arguments": []
+    },
+    {
+      "name": "creating_documents",
+      "description": "Workflow for creating new documents in game data.\nCovers how to obtain the schema, construct valid JSON, and handle Id values.",
+      "arguments": []
+    },
+    {
+      "name": "editing_documents",
+      "description": "Workflow for editing a single existing document in game data.\nCovers the find-modify-update cycle.",
+      "arguments": []
+    },
+    {
+      "name": "creating_documents_multiple",
+      "description": "Workflow for creating multiple new documents at once using import.\nCovers how to obtain the schema, construct the import JSON structure, and handle Id values.",
+      "arguments": []
+    }
+  ]
+}
